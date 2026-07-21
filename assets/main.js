@@ -79,7 +79,9 @@ if (journeyWrapper) {
     barActiveEl.textContent = data.region;
 
     slides.forEach((slide) => {
-      slide.classList.toggle('is-active', Number(slide.dataset.index) === index);
+      const slideIndex = Number(slide.dataset.index);
+      slide.classList.toggle('is-active', slideIndex === index);
+      slide.classList.toggle('is-prev', slideIndex < index);
     });
     trackLabels.forEach((label) => {
       label.classList.toggle('is-active', Number(label.dataset.index) === index);
@@ -112,6 +114,40 @@ if (journeyWrapper) {
   window.addEventListener('scroll', updateJourney, { passive: true });
   window.addEventListener('resize', updateJourney);
   updateJourney();
+}
+
+/* Trayectoria: scrollytelling horizontal */
+const trayectoriaWrapper = document.getElementById('trayectoria-wrapper');
+
+if (trayectoriaWrapper) {
+  const lineFillEl = document.getElementById('trayectoria-line-fill');
+  const lineLength = lineFillEl.getTotalLength();
+  const milestones = Array.from(trayectoriaWrapper.querySelectorAll('.trayectoria-milestone'));
+
+  lineFillEl.style.strokeDasharray = `${lineLength}`;
+  lineFillEl.style.strokeDashoffset = `${lineLength}`;
+
+  function updateTrayectoria() {
+    const rect = trayectoriaWrapper.getBoundingClientRect();
+    const viewportHeight = window.innerHeight;
+    const wrapperHeight = trayectoriaWrapper.offsetHeight;
+    const maxScroll = wrapperHeight - viewportHeight;
+    const scrolled = -rect.top;
+    let progress = maxScroll > 0 ? scrolled / maxScroll : 0;
+    progress = Math.min(Math.max(progress, 0), 1);
+
+    const progressPct = progress * 100;
+    lineFillEl.style.strokeDashoffset = `${lineLength * (1 - progress)}`;
+
+    milestones.forEach((milestone) => {
+      const milestonePct = parseFloat(milestone.style.left);
+      milestone.classList.toggle('is-active', progressPct >= milestonePct - 1);
+    });
+  }
+
+  window.addEventListener('scroll', updateTrayectoria, { passive: true });
+  window.addEventListener('resize', updateTrayectoria);
+  updateTrayectoria();
 }
 
 /* Participa: selector de próximo paso */

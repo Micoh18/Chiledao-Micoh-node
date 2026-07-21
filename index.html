@@ -18,7 +18,7 @@
       </a>
 
       <nav class="main-nav" id="main-nav">
-        <a href="#proposito">Propósito</a>
+        <a href="#proposito">Qué es</a>
         <a href="#recorrido">Recorrido</a>
         <a href="#trayectoria">Trayectoria</a>
         <a href="#cooperativa">Cooperativa</a>
@@ -49,33 +49,23 @@
       </div>
     </section>
 
-    <!-- PROPÓSITO -->
+    <!-- QUÉ ES CHILEDAO -->
     <section class="section" id="proposito">
-      <div class="container">
-        <p class="section-kicker">Propósito</p>
-        <h2>Una red para convertir conocimiento en capacidad compartida.</h2>
+      <div class="container proposito-grid">
+        <div class="proposito-text">
+          <p class="section-kicker">Qué es ChileDAO</p>
+          <h2>Una red para convertir conocimiento en capacidad compartida.</h2>
+          <p class="proposito-lead">ChileDAO conecta comunidad, academia, organizaciones y empresas para aprender, experimentar y construir soluciones tecnológicas con sentido público y productivo.</p>
 
-        <div class="pillars-grid">
-          <article class="pillar-card">
-            <span class="pillar-index">01</span>
-            <h3>Formación tecnológica</h3>
-            <p>Capacitación en inteligencia artificial, desarrollo de software y tecnologías descentralizadas.</p>
-          </article>
-          <article class="pillar-card">
-            <span class="pillar-index">02</span>
-            <h3>Innovación abierta</h3>
-            <p>Hackathons y desafíos colaborativos para prototipar soluciones reales.</p>
-          </article>
-          <article class="pillar-card">
-            <span class="pillar-index">03</span>
-            <h3>Divulgación</h3>
-            <p>Conocimiento técnico presentado de forma accesible para toda la comunidad.</p>
-          </article>
-          <article class="pillar-card">
-            <span class="pillar-index">04</span>
-            <h3>Transferencia tecnológica</h3>
-            <p>Puentes entre comunidad, academia y empresas para escalar el impacto.</p>
-          </article>
+          <div class="proposito-callout">
+            <p>Estamos avanzando hacia una cooperativa tecnológica: una estructura que permita organizar capacidades, sostener proyectos y distribuir valor de forma participativa.</p>
+          </div>
+        </div>
+
+        <div class="proposito-visual">
+          <div class="proposito-badge">
+            <img src="assets/img/ChileDAO-Full-Dark-Square.png" alt="ChileDAO" />
+          </div>
         </div>
       </div>
     </section>
@@ -144,75 +134,75 @@
     </section>
 
     <!-- TRAYECTORIA -->
-    <section class="section section-white" id="trayectoria">
-      <div class="container">
-        <p class="section-kicker">Trayectoria</p>
-        <h2>Iniciativas realizadas y por venir.</h2>
-
-        <!-- Timeline horizontal 3D (desktop/tablet) -->
-        <div class="tl3d-wrap">
-          <svg class="tl3d-svg" viewBox="0 0 1000 480" preserveAspectRatio="none">
-            <line x1="20" y1="168" x2="980" y2="456" vector-effect="non-scaling-stroke" />
-          </svg>
-
-          <div class="tl3d-station" style="left:2%; top:35%; --h:50px; --c:var(--red)">
-            <div class="tl3d-content">
-              <span class="tl3d-year">2025</span>
-              <h3 class="tl3d-title">Campus On Chain</h3>
-              <p class="tl3d-desc">Formación intensiva en tecnologías descentralizadas junto a la comunidad académica.</p>
-              <div class="tl3d-thumb"></div>
-            </div>
-            <div class="tl3d-post"></div>
-            <div class="tl3d-base"></div>
+    <section class="trayectoria-scroll" id="trayectoria">
+      <div class="trayectoria-wrapper" id="trayectoria-wrapper">
+        <div class="trayectoria-sticky">
+          <div class="container trayectoria-head">
+            <p class="section-kicker">Trayectoria</p>
+            <h2>Iniciativas realizadas y por venir.</h2>
           </div>
 
-          <div class="tl3d-station" style="left:26%; top:50%; --h:100px; --c:var(--ink)">
-            <div class="tl3d-content">
-              <span class="tl3d-year">2025</span>
-              <h3 class="tl3d-title">Hackathon Web3 Chile</h3>
-              <p class="tl3d-desc">Desafío colaborativo de prototipado con foco en soluciones Web3 para el país.</p>
-              <div class="tl3d-thumb"></div>
-            </div>
-            <div class="tl3d-post"></div>
-            <div class="tl3d-base"></div>
-          </div>
+          <div class="trayectoria-track">
+            <svg class="trayectoria-svg" viewBox="0 0 1000 480" preserveAspectRatio="none">
+              <line class="trayectoria-svg-base" x1="20" y1="168" x2="980" y2="456" vector-effect="non-scaling-stroke" />
+              <line class="trayectoria-svg-fill" id="trayectoria-line-fill" x1="20" y1="168" x2="980" y2="456" vector-effect="non-scaling-stroke" />
+            </svg>
 
-          <div class="tl3d-station" style="left:50%; top:65%; --h:70px; --c:var(--navy-soft)">
-            <div class="tl3d-content">
-              <span class="tl3d-year">2025</span>
-              <h3 class="tl3d-title">BlockCamp</h3>
-              <p class="tl3d-desc">Encuentro práctico de aprendizaje sobre blockchain y sus aplicaciones.</p>
-              <div class="tl3d-thumb"></div>
+            <div class="trayectoria-milestone" data-index="0" style="left:2%; top:35%; --h:50px; --c:var(--red)">
+              <div class="trayectoria-content">
+                <span class="trayectoria-year">2025</span>
+                <h3 class="trayectoria-title">Campus On Chain</h3>
+                <p class="trayectoria-desc">Formación intensiva en tecnologías descentralizadas junto a la comunidad académica.</p>
+              </div>
+              <div class="trayectoria-post"></div>
+              <div class="trayectoria-base"></div>
             </div>
-            <div class="tl3d-post"></div>
-            <div class="tl3d-base"></div>
-          </div>
 
-          <div class="tl3d-station" style="left:74%; top:80%; --h:120px; --c:var(--muted)">
-            <div class="tl3d-content">
-              <span class="tl3d-year">2026</span>
-              <h3 class="tl3d-title">Vendimia Tech × ChileDAO</h3>
-              <p class="tl3d-desc">Colaboración conjunta que une tecnología, comunidad e identidad local.</p>
-              <div class="tl3d-thumb"></div>
+            <div class="trayectoria-milestone" data-index="1" style="left:26%; top:50%; --h:100px; --c:var(--ink)">
+              <div class="trayectoria-content">
+                <span class="trayectoria-year">2025</span>
+                <h3 class="trayectoria-title">Hackathon Web3 Chile</h3>
+                <p class="trayectoria-desc">Desafío colaborativo de prototipado con foco en soluciones Web3 para el país.</p>
+              </div>
+              <div class="trayectoria-post"></div>
+              <div class="trayectoria-base"></div>
             </div>
-            <div class="tl3d-post"></div>
-            <div class="tl3d-base"></div>
-          </div>
 
-          <div class="tl3d-station" style="left:98%; top:95%; --h:90px; --c:var(--navy)">
-            <div class="tl3d-content">
-              <span class="tl3d-year">2026</span>
-              <h3 class="tl3d-title">Dev3pack Global Hackathon Hub Chile</h3>
-              <p class="tl3d-desc">Sede local de un hackathon global, conectando a Chile con la comunidad internacional.</p>
-              <div class="tl3d-thumb"></div>
+            <div class="trayectoria-milestone" data-index="2" style="left:50%; top:65%; --h:70px; --c:var(--navy-soft)">
+              <div class="trayectoria-content">
+                <span class="trayectoria-year">2025</span>
+                <h3 class="trayectoria-title">BlockCamp</h3>
+                <p class="trayectoria-desc">Encuentro práctico de aprendizaje sobre blockchain y sus aplicaciones.</p>
+              </div>
+              <div class="trayectoria-post"></div>
+              <div class="trayectoria-base"></div>
             </div>
-            <div class="tl3d-post"></div>
-            <div class="tl3d-base"></div>
-          </div>
 
+            <div class="trayectoria-milestone" data-index="3" style="left:74%; top:80%; --h:120px; --c:var(--muted)">
+              <div class="trayectoria-content">
+                <span class="trayectoria-year">2026</span>
+                <h3 class="trayectoria-title">Vendimia Tech × ChileDAO</h3>
+                <p class="trayectoria-desc">Colaboración conjunta que une tecnología, comunidad e identidad local.</p>
+              </div>
+              <div class="trayectoria-post"></div>
+              <div class="trayectoria-base"></div>
+            </div>
+
+            <div class="trayectoria-milestone" data-index="4" style="left:98%; top:95%; --h:90px; --c:var(--navy)">
+              <div class="trayectoria-content">
+                <span class="trayectoria-year">2026</span>
+                <h3 class="trayectoria-title">Dev3pack Global Hackathon Hub Chile</h3>
+                <p class="trayectoria-desc">Sede local de un hackathon global, conectando a Chile con la comunidad internacional.</p>
+              </div>
+              <div class="trayectoria-post"></div>
+              <div class="trayectoria-base"></div>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <!-- Timeline vertical (mobile fallback) -->
+      <!-- Timeline vertical (mobile fallback) -->
+      <div class="container trayectoria-mobile">
         <ol class="timeline">
           <li class="timeline-item">
             <span class="timeline-year">2025</span>
@@ -338,7 +328,6 @@
             <p class="section-kicker">Participa</p>
             <h2>¿Cómo quieres conectar con ChileDAO?</h2>
           </div>
-          <p class="participate-head-note">Elige el punto de entrada que mejor representa lo que buscas hoy.</p>
         </div>
 
         <div class="participate-layout" id="participate-layout">
