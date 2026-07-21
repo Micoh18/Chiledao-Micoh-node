@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
   --ink: #06062d;
@@ -11,7 +11,7 @@
   --line: #01012733;
 
   --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
-  --font-heading: "Space Grotesk", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Sora", "Inter", "Helvetica Neue", Arial, sans-serif;
   --container-w: 1160px;
 }
 
