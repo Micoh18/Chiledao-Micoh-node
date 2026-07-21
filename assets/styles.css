@@ -328,15 +328,21 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; letter-spacing:
   position: absolute;
   inset: 0;
 }
+.journey-slides .journey-slide:nth-child(1) { z-index: 1; }
+.journey-slides .journey-slide:nth-child(2) { z-index: 2; }
+.journey-slides .journey-slide:nth-child(3) { z-index: 3; }
+.journey-slides .journey-slide:nth-child(4) { z-index: 4; }
+.journey-slides .journey-slide:nth-child(5) { z-index: 5; }
+.journey-slides .journey-slide:nth-child(6) { z-index: 6; }
 
 .journey-slide {
   position: absolute;
   inset: 0;
-  transform: translateX(100%);
-  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  transform: translateY(-100%);
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
 }
-.journey-slide.is-active { transform: translateX(0); z-index: 1; }
-.journey-slide.is-prev { transform: translateX(-100%); }
+.journey-slide.is-active { transform: translateY(0); }
+.journey-slide.is-past { transform: translateY(100%); }
 
 .journey-slide img {
   width: 100%;
@@ -371,6 +377,7 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; letter-spacing:
 .journey-overlay {
   position: absolute;
   inset: 0;
+  z-index: 10;
   background:
     linear-gradient(90deg, rgba(1,1,39,0.85) 0%, rgba(1,1,39,0.35) 45%, rgba(1,1,39,0) 70%),
     linear-gradient(180deg, rgba(1,1,39,0.35) 0%, rgba(1,1,39,0.55) 55%, rgba(1,1,39,0.92) 100%);
@@ -378,13 +385,24 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; letter-spacing:
 
 .journey-content {
   position: relative;
-  z-index: 1;
+  z-index: 11;
   height: 100%;
   display: flex;
   align-items: center;
   gap: 40px;
   padding-bottom: 96px;
   padding-left: 0;
+}
+
+.journey-side,
+.journey-text {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+}
+
+.journey-content.is-changing .journey-side,
+.journey-content.is-changing .journey-text {
+  transform: translateY(-14px);
+  opacity: 0;
 }
 
 .journey-side {
@@ -438,7 +456,7 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; letter-spacing:
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 2;
+  z-index: 12;
   padding: 20px 40px 24px;
   background: rgba(1,1,39,0.7);
   backdrop-filter: blur(6px);
@@ -532,19 +550,22 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; letter-spacing:
   height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   overflow: hidden;
 }
 
-.trayectoria-head { padding-top: 40px; }
-.trayectoria-head h2 { margin-bottom: 0; }
+.trayectoria-head { padding-top: 64px; }
+.trayectoria-head h2 {
+  margin-bottom: 0;
+  font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+}
 
 .trayectoria-track {
   position: relative;
-  width: 78%;
-  max-width: 980px;
-  margin: 70px auto 0;
-  height: 420px;
+  width: 86%;
+  max-width: 1120px;
+  margin: 100px auto 0;
+  height: 480px;
 }
 
 .trayectoria-svg {
@@ -571,7 +592,7 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; letter-spacing:
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 190px;
+  width: 220px;
 }
 
 .trayectoria-content {
@@ -590,7 +611,7 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; letter-spacing:
 .trayectoria-year {
   display: block;
   font-family: var(--font-heading);
-  font-size: 2.1rem;
+  font-size: 2.5rem;
   font-weight: 700;
   line-height: 1;
   color: var(--line);
@@ -601,24 +622,24 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; letter-spacing:
 .trayectoria-milestone.is-active .trayectoria-year { color: var(--c); }
 
 .trayectoria-title {
-  font-size: 0.78rem;
+  font-size: 0.92rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--ink);
-  margin-top: 8px;
+  margin-top: 10px;
   line-height: 1.3;
 }
 
 .trayectoria-desc {
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   color: var(--muted);
-  line-height: 1.4;
-  margin-top: 6px;
+  line-height: 1.45;
+  margin-top: 8px;
 }
 
 .trayectoria-post {
-  width: 2px;
+  width: 3px;
   height: var(--h);
   background: var(--line);
   transform-origin: bottom;
@@ -632,12 +653,12 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; letter-spacing:
 }
 
 .trayectoria-base {
-  width: 22px;
-  height: 12px;
+  width: 26px;
+  height: 14px;
   border-radius: 50%;
   background: var(--line);
   box-shadow: 0 6px 10px rgba(6,6,45,0.18);
-  margin-top: -6px;
+  margin-top: -7px;
   transition: background 0.3s ease, transform 0.3s ease;
 }
 
@@ -779,17 +800,21 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; letter-spacing:
   gap: 40px;
   margin-bottom: 56px;
 }
-.participate-head h2 { margin-bottom: 0; }
+.participate-head h2 {
+  margin-bottom: 0;
+  font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+}
 .participate-head-note {
-  max-width: 280px;
+  max-width: 320px;
+  font-size: 1.05rem;
   color: rgba(248,246,238,0.75);
   padding-top: 4px;
 }
 
 .participate-layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 56px;
   align-items: start;
 }
 
@@ -804,9 +829,10 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; letter-spacing:
   border-bottom: 1px solid rgba(248,246,238,0.15);
   color: rgba(248,246,238,0.55);
   font-family: inherit;
-  font-size: 1.15rem;
+  font-size: 1.4rem;
+  font-weight: 600;
   text-align: left;
-  padding: 22px 4px;
+  padding: 30px 4px;
   cursor: pointer;
   transition: color 0.2s ease, border-color 0.2s ease, padding-left 0.2s ease;
 }
@@ -823,15 +849,16 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; letter-spacing:
 
 .participate-card {
   border: 1px solid rgba(248,246,238,0.15);
-  border-radius: 16px;
-  padding: 40px;
+  border-radius: 20px;
+  padding: 56px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
   align-items: flex-start;
 }
-.participate-card h3 { color: var(--white); font-size: 1.7rem; line-height: 1.2; }
-.participate-card p { color: rgba(248,246,238,0.75); }
+.participate-card h3 { color: var(--white); font-size: 2.2rem; line-height: 1.2; }
+.participate-card p { color: rgba(248,246,238,0.75); font-size: 1.1rem; line-height: 1.6; }
+.participate-card .btn { font-size: 1.05rem; padding: 16px 32px; }
 
 /* FAQ */
 .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }

@@ -66,22 +66,32 @@ if (journeyWrapper) {
   const barActiveEl = document.getElementById('journey-bar-active');
   const trackFillEl = document.getElementById('journey-track-fill');
   const trackDotEl = document.getElementById('journey-track-dot');
+  const journeyContentEl = document.querySelector('.journey-content');
 
-  let currentIndex = 0;
+  let currentIndex = -1;
+  let ticking = false;
 
   function renderSlide(index) {
+    if (index === currentIndex) return;
+    currentIndex = index;
+
     const data = journeyData[index];
-    numEl.textContent = String(index + 1).padStart(2, '0');
-    regionEl.textContent = data.region;
-    eyebrowEl.textContent = data.eyebrow;
-    headingEl.textContent = data.heading;
-    descEl.textContent = data.desc;
-    barActiveEl.textContent = data.region;
+
+    journeyContentEl.classList.add('is-changing');
+    window.setTimeout(() => {
+      numEl.textContent = String(index + 1).padStart(2, '0');
+      regionEl.textContent = data.region;
+      eyebrowEl.textContent = data.eyebrow;
+      headingEl.textContent = data.heading;
+      descEl.textContent = data.desc;
+      barActiveEl.textContent = data.region;
+      journeyContentEl.classList.remove('is-changing');
+    }, 220);
 
     slides.forEach((slide) => {
       const slideIndex = Number(slide.dataset.index);
       slide.classList.toggle('is-active', slideIndex === index);
-      slide.classList.toggle('is-prev', slideIndex < index);
+      slide.classList.toggle('is-past', slideIndex < index);
     });
     trackLabels.forEach((label) => {
       label.classList.toggle('is-active', Number(label.dataset.index) === index);
@@ -89,6 +99,8 @@ if (journeyWrapper) {
   }
 
   function updateJourney() {
+    ticking = false;
+
     const rect = journeyWrapper.getBoundingClientRect();
     const viewportHeight = window.innerHeight;
     const wrapperHeight = journeyWrapper.offsetHeight;
@@ -104,16 +116,19 @@ if (journeyWrapper) {
     let index = Math.floor(progress * slideCount);
     index = Math.min(index, slideCount - 1);
 
-    if (index !== currentIndex) {
-      currentIndex = index;
-      renderSlide(currentIndex);
+    renderSlide(index);
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateJourney);
     }
   }
 
-  renderSlide(0);
-  window.addEventListener('scroll', updateJourney, { passive: true });
-  window.addEventListener('resize', updateJourney);
   updateJourney();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
 }
 
 /* Trayectoria: scrollytelling horizontal */
