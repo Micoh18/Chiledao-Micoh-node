@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChileDAO — Tecnología, cooperación e impacto</title>
+  <meta name="description" content="Comunidad tecnológica en proceso de conformación cooperativa. Conectamos talento y tecnología para transformar Chile." />
+  <link rel="icon" type="image/png" href="assets/img/chiledao-logo-dark.png" />
+  <link rel="apple-touch-icon" href="assets/img/chiledao-logo-dark.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <img src="assets/img/ChileDAO-Full-Light.png" alt="ChileDAO" class="brand-logo" />
+      </a>
+
+      <nav class="main-nav" id="main-nav">
+        <a href="#proposito">Propósito</a>
+        <a href="#recorrido">Recorrido</a>
+        <a href="#trayectoria">Trayectoria</a>
+        <a href="#cooperativa">Cooperativa</a>
+        <a href="#participa">Participa</a>
+      </nav>
+
+      <a href="#participa" class="btn btn-primary nav-cta">Quiero participar</a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <img src="assets/img/hero-atacama.png" alt="Desierto de Atacama de noche" class="hero-bg" />
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <p class="eyebrow">Comunidad tecnológica en proceso de conformación cooperativa</p>
+        <h1>Conectamos talento y tecnología para transformar Chile.</h1>
+        <div class="hero-actions">
+          <a href="#proposito" class="btn btn-primary">Conoce ChileDAO</a>
+          <a href="#participa" class="btn btn-ghost">Quiero participar</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROPÓSITO -->
+    <section class="section" id="proposito">
+      <div class="container">
+        <p class="section-kicker">Propósito</p>
+        <h2>Una red para convertir conocimiento en capacidad compartida.</h2>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-index">01</span>
+            <h3>Formación tecnológica</h3>
+            <p>Capacitación en inteligencia artificial, desarrollo de software y tecnologías descentralizadas.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-index">02</span>
+            <h3>Innovación abierta</h3>
+            <p>Hackathons y desafíos colaborativos para prototipar soluciones reales.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-index">03</span>
+            <h3>Divulgación</h3>
+            <p>Conocimiento técnico presentado de forma accesible para toda la comunidad.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-index">04</span>
+            <h3>Transferencia tecnológica</h3>
+            <p>Puentes entre comunidad, academia y empresas para escalar el impacto.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECORRIDO (scrollytelling) -->
+    <section class="journey-scroll" id="recorrido">
+      <div class="journey-wrapper" id="journey-wrapper">
+        <div class="journey-sticky">
+
+          <div class="journey-slides">
+            <div class="journey-slide is-active" data-index="0">
+              <img src="assets/img/hero-atacama.png" alt="Atacama" />
+            </div>
+            <div class="journey-slide" data-index="1">
+              <img src="assets/img/journey-rapa-nui.png" alt="Rapa Nui" />
+            </div>
+            <div class="journey-slide" data-index="2">
+              <img src="assets/img/journey-zona-central.png" alt="Zona Central" />
+            </div>
+            <div class="journey-slide" data-index="3">
+              <img src="assets/img/journey-sur.png" alt="Sur de Chile" />
+            </div>
+            <div class="journey-slide" data-index="4">
+              <img src="assets/img/journey-patagonia.png" alt="Patagonia" />
+            </div>
+            <div class="journey-slide" data-index="5">
+              <img src="assets/img/journey-antartica.png" alt="Antártica" />
+            </div>
+          </div>
+
+          <div class="journey-overlay"></div>
+
+          <div class="container journey-content">
+            <div class="journey-side">
+              <span class="journey-num" id="journey-num">01</span>
+              <span class="journey-region-name" id="journey-region-name">Atacama</span>
+            </div>
+            <div class="journey-text">
+              <p class="journey-eyebrow" id="journey-eyebrow">Explorar</p>
+              <h2 id="journey-heading">La innovación comienza con una pregunta.</h2>
+              <p class="journey-desc" id="journey-desc">Exploramos nuevas tecnologías y desafíos reales para abrir posibilidades donde antes no las había.</p>
+            </div>
+          </div>
+
+          <div class="journey-bar">
+            <div class="journey-bar-top">
+              <span class="journey-bar-active" id="journey-bar-active">Atacama</span>
+              <span class="journey-bar-caption">Un territorio · una ruta</span>
+            </div>
+            <div class="journey-track-line">
+              <div class="journey-track-fill" id="journey-track-fill"></div>
+              <div class="journey-track-dot" id="journey-track-dot"></div>
+            </div>
+            <div class="journey-track-labels" id="journey-track-labels">
+              <span data-index="0" class="is-active">Atacama</span>
+              <span data-index="1">Rapa Nui</span>
+              <span data-index="2">Zona Central</span>
+              <span data-index="3">Sur</span>
+              <span data-index="4">Patagonia</span>
+              <span data-index="5">Antártica</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAYECTORIA -->
+    <section class="section section-white" id="trayectoria">
+      <div class="container">
+        <p class="section-kicker">Trayectoria</p>
+        <h2>Iniciativas realizadas y por venir.</h2>
+
+        <!-- Timeline horizontal 3D (desktop/tablet) -->
+        <div class="tl3d-wrap">
+          <svg class="tl3d-svg" viewBox="0 0 1000 480" preserveAspectRatio="none">
+            <line x1="20" y1="168" x2="980" y2="456" vector-effect="non-scaling-stroke" />
+          </svg>
+
+          <div class="tl3d-station" style="left:2%; top:35%; --h:50px; --c:var(--red)">
+            <div class="tl3d-content">
+              <span class="tl3d-year">2025</span>
+              <h3 class="tl3d-title">Campus On Chain</h3>
+              <p class="tl3d-desc">Formación intensiva en tecnologías descentralizadas junto a la comunidad académica.</p>
+              <div class="tl3d-thumb"></div>
+            </div>
+            <div class="tl3d-post"></div>
+            <div class="tl3d-base"></div>
+          </div>
+
+          <div class="tl3d-station" style="left:26%; top:50%; --h:100px; --c:var(--ink)">
+            <div class="tl3d-content">
+              <span class="tl3d-year">2025</span>
+              <h3 class="tl3d-title">Hackathon Web3 Chile</h3>
+              <p class="tl3d-desc">Desafío colaborativo de prototipado con foco en soluciones Web3 para el país.</p>
+              <div class="tl3d-thumb"></div>
+            </div>
+            <div class="tl3d-post"></div>
+            <div class="tl3d-base"></div>
+          </div>
+
+          <div class="tl3d-station" style="left:50%; top:65%; --h:70px; --c:var(--navy-soft)">
+            <div class="tl3d-content">
+              <span class="tl3d-year">2025</span>
+              <h3 class="tl3d-title">BlockCamp</h3>
+              <p class="tl3d-desc">Encuentro práctico de aprendizaje sobre blockchain y sus aplicaciones.</p>
+              <div class="tl3d-thumb"></div>
+            </div>
+            <div class="tl3d-post"></div>
+            <div class="tl3d-base"></div>
+          </div>
+
+          <div class="tl3d-station" style="left:74%; top:80%; --h:120px; --c:var(--muted)">
+            <div class="tl3d-content">
+              <span class="tl3d-year">2026</span>
+              <h3 class="tl3d-title">Vendimia Tech × ChileDAO</h3>
+              <p class="tl3d-desc">Colaboración conjunta que une tecnología, comunidad e identidad local.</p>
+              <div class="tl3d-thumb"></div>
+            </div>
+            <div class="tl3d-post"></div>
+            <div class="tl3d-base"></div>
+          </div>
+
+          <div class="tl3d-station" style="left:98%; top:95%; --h:90px; --c:var(--navy)">
+            <div class="tl3d-content">
+              <span class="tl3d-year">2026</span>
+              <h3 class="tl3d-title">Dev3pack Global Hackathon Hub Chile</h3>
+              <p class="tl3d-desc">Sede local de un hackathon global, conectando a Chile con la comunidad internacional.</p>
+              <div class="tl3d-thumb"></div>
+            </div>
+            <div class="tl3d-post"></div>
+            <div class="tl3d-base"></div>
+          </div>
+
+        </div>
+
+        <!-- Timeline vertical (mobile fallback) -->
+        <ol class="timeline">
+          <li class="timeline-item">
+            <span class="timeline-year">2025</span>
+            <div class="timeline-body">
+              <h3>Campus On Chain</h3>
+              <p>Formación intensiva en tecnologías descentralizadas junto a la comunidad académica.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-year">2025</span>
+            <div class="timeline-body">
+              <h3>Hackathon Web3 Chile</h3>
+              <p>Desafío colaborativo de prototipado con foco en soluciones Web3 para el país.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-year">2025</span>
+            <div class="timeline-body">
+              <h3>BlockCamp</h3>
+              <p>Encuentro práctico de aprendizaje sobre blockchain y sus aplicaciones.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-year">2026</span>
+            <div class="timeline-body">
+              <h3>Vendimia Tech × ChileDAO</h3>
+              <p>Colaboración conjunta que une tecnología, comunidad e identidad local.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-year">2026</span>
+            <div class="timeline-body">
+              <h3>Dev3pack Global Hackathon Hub Chile</h3>
+              <p>Sede local de un hackathon global, conectando a Chile con la comunidad internacional.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="network">
+          <p class="network-label">Red de colaboración</p>
+          <div class="network-logos">
+            <span>FING USACH</span>
+            <span>MBA USACH</span>
+            <span>Campus On Chain Foundation</span>
+            <span>Dev3pack</span>
+            <span>Vendimia Tech</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COOPERATIVA -->
+    <section class="section section-dark" id="cooperativa">
+      <div class="container">
+        <p class="section-kicker">Cooperativa</p>
+        <h2>Un modelo cooperativo, no una organización tradicional.</h2>
+
+        <div class="values-grid">
+          <article class="value-card">
+            <h3>Participación</h3>
+            <p>Cada miembro tiene voz y parte activa en las decisiones de la comunidad.</p>
+          </article>
+          <article class="value-card">
+            <h3>Transparencia</h3>
+            <p>Procesos y resultados abiertos, disponibles para quien quiera revisarlos.</p>
+          </article>
+          <article class="value-card">
+            <h3>Valor compartido</h3>
+            <p>El conocimiento y el impacto generado se reparten entre quienes construyen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTICIPA -->
+    <section class="section section-dark" id="participa">
+      <div class="container">
+        <div class="participate-head">
+          <div>
+            <p class="section-kicker">Participa</p>
+            <h2>¿Cómo quieres conectar con ChileDAO?</h2>
+          </div>
+          <p class="participate-head-note">Elige el punto de entrada que mejor representa lo que buscas hoy.</p>
+        </div>
+
+        <div class="participate-layout" id="participate-layout">
+          <div class="participate-tabs" role="tablist">
+            <button type="button" class="participate-tab is-active" role="tab" aria-selected="true" data-key="persona">Soy persona</button>
+            <button type="button" class="participate-tab" role="tab" aria-selected="false" data-key="organizacion">Represento una organización</button>
+            <button type="button" class="participate-tab" role="tab" aria-selected="false" data-key="apoyo">Quiero apoyar</button>
+          </div>
+
+          <div class="participate-card">
+            <p class="section-kicker">Tu próximo paso</p>
+            <h3 id="participate-title">Aprende, crea y aporta desde tu experiencia.</h3>
+            <p id="participate-desc">Súmate a la conversación, participa en encuentros y encuentra espacios para colaborar en proyectos.</p>
+            <a href="https://discord.gg/sUpWey4U" target="_blank" rel="noopener" id="participate-cta" class="btn btn-primary">Entrar a Discord</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <p class="section-kicker">Preguntas frecuentes</p>
+        <h2>Lo que más nos preguntan</h2>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>¿ChileDAO es una empresa u organización formal?</summary>
+            <p>No. ChileDAO es una comunidad tecnológica en proceso de conformación como cooperativa, sin fines de lucro y de participación abierta.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Ya son una cooperativa constituida legalmente?</summary>
+            <p>Estamos en proceso de conformación cooperativa. El modelo cooperativo describe cómo queremos organizarnos, aunque el trámite formal aún está en curso.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Necesito conocimientos técnicos para participar?</summary>
+            <p>No es un requisito. Hay espacios de formación, divulgación y colaboración para distintos niveles de experiencia.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué significa el recorrido por las regiones de Chile?</summary>
+            <p>Es un relato conceptual: cada región representa un valor o etapa de nuestro trabajo comunitario, no una presencia física en ese lugar.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/img/chiledao-logo-dark.png" alt="ChileDAO" class="brand-logo" />
+        <p>Comunidad tecnológica en proceso de conformación cooperativa</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://discord.gg/sUpWey4U" target="_blank" rel="noopener">Discord</a>
+        <a href="https://chat.whatsapp.com/IU38ZwHD8MIFMrB11WbNxt" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://linktr.ee/web3chile" target="_blank" rel="noopener">Linktree</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 ChileDAO. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+const navToggle = document.getElementById('nav-toggle');
+const mainNav = document.getElementById('main-nav');
+
+navToggle.addEventListener('click', () => {
+  const isOpen = mainNav.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', String(isOpen));
+});
+
+document.querySelectorAll('.main-nav a').forEach((link) => {
+  link.addEventListener('click', () => {
+    mainNav.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  });
+});
+
+/* Recorrido: scrollytelling */
+const journeyData = [
+  {
+    region: 'Atacama',
+    eyebrow: 'Explorar',
+    heading: 'La innovación comienza con una pregunta.',
+    desc: 'Exploramos nuevas tecnologías y desafíos reales para abrir posibilidades donde antes no las había.',
+  },
+  {
+    region: 'Rapa Nui',
+    eyebrow: 'Compartir',
+    heading: 'El conocimiento crece cuando se comparte.',
+    desc: 'Construimos comunidad, identidad y colaboración respetuosa con los territorios.',
+  },
+  {
+    region: 'Zona Central',
+    eyebrow: 'Conectar',
+    heading: 'Las soluciones nacen cuando conectamos capacidades.',
+    desc: 'Acercamos talento, universidades, pymes, instituciones y comunidades para crear valor en conjunto.',
+  },
+  {
+    region: 'Sur',
+    eyebrow: 'Crear',
+    heading: 'Transformamos conocimiento en acción.',
+    desc: 'Formación, experimentación y prototipos convierten las ideas en soluciones que se pueden probar.',
+  },
+  {
+    region: 'Patagonia',
+    eyebrow: 'Descentralizar',
+    heading: 'El talento no depende de la distancia.',
+    desc: 'Impulsamos oportunidades y redes más allá de los centros tradicionales de innovación.',
+  },
+  {
+    region: 'Antártica',
+    eyebrow: 'Proyectar',
+    heading: 'Cooperamos para enfrentar los desafíos del futuro.',
+    desc: 'Ciencia, sostenibilidad y tecnología orientadas a un futuro que se construye con mirada de largo plazo.',
+  },
+];
+
+const journeyWrapper = document.getElementById('journey-wrapper');
+
+if (journeyWrapper) {
+  const slides = document.querySelectorAll('.journey-slide');
+  const trackLabels = document.querySelectorAll('.journey-track-labels span');
+  const numEl = document.getElementById('journey-num');
+  const regionEl = document.getElementById('journey-region-name');
+  const eyebrowEl = document.getElementById('journey-eyebrow');
+  const headingEl = document.getElementById('journey-heading');
+  const descEl = document.getElementById('journey-desc');
+  const barActiveEl = document.getElementById('journey-bar-active');
+  const trackFillEl = document.getElementById('journey-track-fill');
+  const trackDotEl = document.getElementById('journey-track-dot');
+
+  let currentIndex = 0;
+
+  function renderSlide(index) {
+    const data = journeyData[index];
+    numEl.textContent = String(index + 1).padStart(2, '0');
+    regionEl.textContent = data.region;
+    eyebrowEl.textContent = data.eyebrow;
+    headingEl.textContent = data.heading;
+    descEl.textContent = data.desc;
+    barActiveEl.textContent = data.region;
+
+    slides.forEach((slide) => {
+      slide.classList.toggle('is-active', Number(slide.dataset.index) === index);
+    });
+    trackLabels.forEach((label) => {
+      label.classList.toggle('is-active', Number(label.dataset.index) === index);
+    });
+  }
+
+  function updateJourney() {
+    const rect = journeyWrapper.getBoundingClientRect();
+    const viewportHeight = window.innerHeight;
+    const wrapperHeight = journeyWrapper.offsetHeight;
+    const maxScroll = wrapperHeight - viewportHeight;
+    const scrolled = -rect.top;
+    let progress = maxScroll > 0 ? scrolled / maxScroll : 0;
+    progress = Math.min(Math.max(progress, 0), 1);
+
+    trackFillEl.style.width = `${progress * 100}%`;
+    trackDotEl.style.left = `${progress * 100}%`;
+
+    const slideCount = journeyData.length;
+    let index = Math.floor(progress * slideCount);
+    index = Math.min(index, slideCount - 1);
+
+    if (index !== currentIndex) {
+      currentIndex = index;
+      renderSlide(currentIndex);
+    }
+  }
+
+  renderSlide(0);
+  window.addEventListener('scroll', updateJourney, { passive: true });
+  window.addEventListener('resize', updateJourney);
+  updateJourney();
+}
+
+/* Participa: selector de próximo paso */
+const participateData = {
+  persona: {
+    title: 'Aprende, crea y aporta desde tu experiencia.',
+    desc: 'Súmate a la conversación, participa en encuentros y encuentra espacios para colaborar en proyectos.',
+    cta: 'Entrar a Discord',
+    href: 'https://discord.gg/sUpWey4U',
+  },
+  organizacion: {
+    title: 'Conectemos capacidades para un desafío común.',
+    desc: 'Podemos explorar formación, innovación abierta, transferencia tecnológica o colaboración institucional.',
+    cta: 'Conversemos',
+    href: 'https://linktr.ee/web3chile',
+  },
+  apoyo: {
+    title: 'Ayuda a ampliar el alcance de la comunidad.',
+    desc: 'Comparte redes, conocimiento, mentoría, espacios o recursos para habilitar nuevas oportunidades.',
+    cta: 'Unirme a WhatsApp',
+    href: 'https://chat.whatsapp.com/IU38ZwHD8MIFMrB11WbNxt',
+  },
+};
+
+const participateLayout = document.getElementById('participate-layout');
+
+if (participateLayout) {
+  const tabs = participateLayout.querySelectorAll('.participate-tab');
+  const titleEl = document.getElementById('participate-title');
+  const descEl = document.getElementById('participate-desc');
+  const ctaEl = document.getElementById('participate-cta');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const data = participateData[tab.dataset.key];
+      if (!data) return;
+
+      tabs.forEach((t) => {
+        t.classList.remove('is-active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('is-active');
+      tab.setAttribute('aria-selected', 'true');
+
+      titleEl.textContent = data.title;
+      descEl.textContent = data.desc;
+      ctaEl.textContent = data.cta;
+      ctaEl.href = data.href;
+    });
+  });
+}
