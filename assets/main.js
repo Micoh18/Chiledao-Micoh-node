@@ -136,11 +136,12 @@ const trayectoriaWrapper = document.getElementById('trayectoria-wrapper');
 
 if (trayectoriaWrapper) {
   const lineFillEl = document.getElementById('trayectoria-line-fill');
-  const lineLength = lineFillEl.getTotalLength();
   const milestones = Array.from(trayectoriaWrapper.querySelectorAll('.trayectoria-milestone'));
 
-  lineFillEl.style.strokeDasharray = `${lineLength}`;
-  lineFillEl.style.strokeDashoffset = `${lineLength}`;
+  const x1 = parseFloat(lineFillEl.getAttribute('x1'));
+  const y1 = parseFloat(lineFillEl.getAttribute('y1'));
+  const x2End = parseFloat(lineFillEl.getAttribute('x2'));
+  const y2End = parseFloat(lineFillEl.getAttribute('y2'));
 
   function updateTrayectoria() {
     const rect = trayectoriaWrapper.getBoundingClientRect();
@@ -152,7 +153,8 @@ if (trayectoriaWrapper) {
     progress = Math.min(Math.max(progress, 0), 1);
 
     const progressPct = progress * 100;
-    lineFillEl.style.strokeDashoffset = `${lineLength * (1 - progress)}`;
+    lineFillEl.setAttribute('x2', x1 + (x2End - x1) * progress);
+    lineFillEl.setAttribute('y2', y1 + (y2End - y1) * progress);
 
     milestones.forEach((milestone) => {
       const milestonePct = parseFloat(milestone.style.left);
